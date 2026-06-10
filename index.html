@@ -1,0 +1,650 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Reetuparna Saha — Analytics &amp; Model Risk</title>
+<meta name="description" content="Reetuparna Saha — analytics professional in fraud model governance at Bank of America. Building toward applied AI and product analytics.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..600;1,9..144,300..500&family=Hanken+Grotesk:wght@400;500;600;700&family=Spline+Sans+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#E8E5DC;
+    --paper-deep:#E1DDD2;
+    --ink:#18262B;
+    --ink-soft:#52605F;
+    --ink-faint:#8A938E;
+    --flag:#C5392B;
+    --rule:#C7C2B5;
+    --maxw:1180px;
+    --rail:210px;
+    --gap:clamp(28px,5vw,72px);
+  }
+
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    background:var(--paper);
+    color:var(--ink);
+    font-family:"Hanken Grotesk",system-ui,sans-serif;
+    font-size:clamp(1rem,0.97rem + 0.2vw,1.075rem);
+    line-height:1.62;
+    -webkit-font-smoothing:antialiased;
+    position:relative;
+    overflow-x:hidden;
+  }
+  /* hand-made paper grain */
+  body::before{
+    content:"";
+    position:fixed; inset:0;
+    pointer-events:none; z-index:9999;
+    opacity:.05; mix-blend-mode:multiply;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+
+  a{color:inherit;}
+  ::selection{background:var(--flag);color:var(--paper);}
+
+  .wrap{
+    max-width:var(--maxw);
+    margin:0 auto;
+    padding:0 clamp(20px,5vw,56px);
+  }
+
+  /* ---- shared editorial grid: marginalia rail + main column ---- */
+  .grid{
+    display:grid;
+    grid-template-columns:var(--rail) 1fr;
+    gap:var(--gap);
+    align-items:start;
+  }
+  .rail{ position:relative; }
+  .eyebrow{
+    font-family:"Spline Sans Mono",monospace;
+    font-size:.7rem;
+    letter-spacing:.22em;
+    text-transform:uppercase;
+    color:var(--ink-soft);
+    margin:0 0 .4rem;
+    display:block;
+  }
+  .rail .index{
+    font-family:"Spline Sans Mono",monospace;
+    font-size:.72rem;
+    color:var(--flag);
+    letter-spacing:.1em;
+  }
+  .note{
+    font-family:"Spline Sans Mono",monospace;
+    font-size:.72rem;
+    line-height:1.5;
+    color:var(--ink-soft);
+    border-left:1.5px solid var(--flag);
+    padding-left:.7rem;
+    margin-top:1.1rem;
+    max-width:200px;
+  }
+  .note b{color:var(--ink);font-weight:500;}
+
+  h1,h2,h3{font-family:"Fraunces",Georgia,serif;font-weight:400;font-optical-sizing:auto;}
+
+  /* ============ HERO ============ */
+  header.hero{padding:clamp(70px,11vh,150px) 0 clamp(48px,7vh,90px);}
+  .hero-top{
+    display:flex; justify-content:space-between; align-items:baseline;
+    flex-wrap:wrap; gap:1rem;
+    border-bottom:1px solid var(--rule);
+    padding-bottom:1rem; margin-bottom:clamp(40px,7vh,82px);
+  }
+  .filemark{
+    font-family:"Spline Sans Mono",monospace;
+    font-size:.72rem; letter-spacing:.2em; text-transform:uppercase;
+    color:var(--ink-soft);
+  }
+  .filemark span{color:var(--flag);}
+  .hero h1{
+    font-size:clamp(3.1rem,2rem + 7.4vw,7.6rem);
+    line-height:.92;
+    letter-spacing:-.018em;
+    margin:0;
+  }
+  .hero h1 em{font-style:italic;font-weight:300;}
+  .lede{
+    font-family:"Fraunces",Georgia,serif;
+    font-weight:300;
+    font-size:clamp(1.35rem,1rem + 1.7vw,2.15rem);
+    line-height:1.34;
+    letter-spacing:-.01em;
+    max-width:30ch;
+    margin:clamp(28px,5vh,52px) 0 0;
+    color:var(--ink);
+  }
+  .lede .flagged{position:relative;display:inline-block;white-space:nowrap;}
+  .sub{
+    margin-top:1.6rem;
+    max-width:46ch;
+    color:var(--ink-soft);
+    font-size:1.02rem;
+  }
+  .hero .rail{padding-top:.5rem;}
+  .status{
+    font-family:"Spline Sans Mono",monospace;
+    font-size:.74rem; line-height:1.7; color:var(--ink-soft);
+  }
+  .status .dot{
+    display:inline-block;width:7px;height:7px;border-radius:50%;
+    background:var(--flag);margin-right:7px;vertical-align:middle;
+    animation:pulse 2.4s ease-in-out infinite;
+  }
+  @keyframes pulse{0%,100%{opacity:1;}50%{opacity:.35;}}
+
+  /* ============ SECTIONS ============ */
+  section{padding:clamp(46px,7vh,92px) 0;border-top:1px solid var(--rule);}
+  .sec-title{
+    font-size:clamp(1.7rem,1.2rem + 1.8vw,2.7rem);
+    line-height:1.05; letter-spacing:-.015em; margin:0;
+  }
+
+  /* ---- experience entries ---- */
+  .entry{
+    display:grid;
+    grid-template-columns:1fr;
+    gap:.35rem;
+    padding:clamp(26px,4vh,40px) 0;
+    border-bottom:1px solid var(--rule);
+  }
+  .entry:last-child{border-bottom:0;padding-bottom:0;}
+  .entry-head{
+    display:flex; justify-content:space-between; align-items:baseline;
+    flex-wrap:wrap; gap:.4rem 1.5rem;
+  }
+  .entry h3{
+    font-size:clamp(1.35rem,1.1rem + 1vw,1.95rem);
+    line-height:1.1; margin:0; letter-spacing:-.01em;
+    position:relative; display:inline-block;
+  }
+  .entry .role{
+    color:var(--ink-soft); font-size:1.02rem; margin:.15rem 0 .9rem;
+    font-weight:500;
+  }
+  .entry .when{
+    font-family:"Spline Sans Mono",monospace;
+    font-size:.74rem; letter-spacing:.08em; color:var(--ink-soft);
+    white-space:nowrap;
+  }
+  .entry ul{margin:.2rem 0 0;padding:0;list-style:none;}
+  .entry li{
+    position:relative; padding-left:1.4rem; margin-bottom:.55rem;
+    max-width:66ch;
+  }
+  .entry li::before{
+    content:""; position:absolute; left:0; top:.62em;
+    width:11px; height:1.5px; background:var(--ink-faint);
+  }
+  .entry li.flag-line::before{background:var(--flag);height:2px;width:14px;}
+  .entry li b{font-weight:600;}
+
+  /* ---- projects ---- */
+  .project{
+    display:grid; grid-template-columns:1.15fr 1fr; gap:var(--gap);
+    align-items:start; padding-top:.5rem;
+  }
+  .project .meta{
+    font-family:"Spline Sans Mono",monospace; font-size:.72rem;
+    letter-spacing:.06em; color:var(--ink-soft); line-height:1.7;
+  }
+  .project h3{
+    font-size:clamp(1.8rem,1.3rem + 2vw,3rem);
+    line-height:1; margin:.1rem 0 .2rem; letter-spacing:-.02em;
+  }
+  .project .tag{
+    font-family:"Spline Sans Mono",monospace; font-size:.7rem;
+    color:var(--flag); letter-spacing:.16em; text-transform:uppercase;
+  }
+  .project p{max-width:50ch;}
+  .stamp{
+    border:1.5px solid var(--rule);
+    padding:1.4rem 1.5rem; position:relative; background:var(--paper-deep);
+  }
+  .stamp .stack{
+    font-family:"Spline Sans Mono",monospace; font-size:.78rem;
+    line-height:1.9; color:var(--ink-soft);
+  }
+  .stamp .stack span{color:var(--ink);}
+  .visit{
+    display:inline-flex; align-items:center; gap:.5rem;
+    font-family:"Spline Sans Mono",monospace; font-size:.78rem;
+    letter-spacing:.08em; text-decoration:none; margin-top:1.2rem;
+    border-bottom:1.5px solid var(--flag); padding-bottom:2px;
+    transition:gap .25s ease;
+  }
+  .visit:hover{gap:.85rem;}
+  .visit .arr{color:var(--flag);}
+
+  /* ---- toolkit ledger ---- */
+  .ledger{display:grid;grid-template-columns:repeat(2,1fr);gap:clamp(22px,3vw,48px);}
+  .ledger .col h4{
+    font-family:"Spline Sans Mono",monospace; font-weight:500;
+    font-size:.74rem; letter-spacing:.16em; text-transform:uppercase;
+    color:var(--flag); margin:0 0 .7rem; padding-bottom:.5rem;
+    border-bottom:1px solid var(--rule);
+  }
+  .ledger .col ul{list-style:none;margin:0;padding:0;}
+  .ledger .col li{
+    display:flex; justify-content:space-between; gap:1rem;
+    font-size:.98rem; padding:.28rem 0; color:var(--ink);
+  }
+  .ledger .col li span{
+    font-family:"Spline Sans Mono",monospace; font-size:.7rem;
+    color:var(--ink-faint); letter-spacing:.05em;
+  }
+
+  /* ---- education ---- */
+  .edu{display:grid;gap:1.6rem;}
+  .edu .row{display:flex;justify-content:space-between;gap:1.5rem;flex-wrap:wrap;align-items:baseline;}
+  .edu h3{font-size:clamp(1.3rem,1.05rem + 1vw,1.8rem);margin:0;letter-spacing:-.01em;line-height:1.1;}
+  .edu .detail{color:var(--ink-soft);font-size:.98rem;}
+  .edu .when{font-family:"Spline Sans Mono",monospace;font-size:.74rem;color:var(--ink-soft);letter-spacing:.06em;white-space:nowrap;}
+
+  /* ---- footer / colophon ---- */
+  footer{border-top:2px solid var(--ink);padding:clamp(54px,8vh,100px) 0 clamp(40px,6vh,70px);}
+  .foot-grid{display:grid;grid-template-columns:var(--rail) 1fr;gap:var(--gap);}
+  footer h2{
+    font-size:clamp(2rem,1.3rem + 4vw,4.4rem);
+    line-height:.98; letter-spacing:-.02em; margin:0 0 1.4rem;
+  }
+  .contacts{display:flex;flex-wrap:wrap;gap:.6rem 2.2rem;margin-top:1.2rem;}
+  .contacts a{
+    font-family:"Spline Sans Mono",monospace; font-size:.86rem;
+    letter-spacing:.04em; text-decoration:none;
+    border-bottom:1.5px solid transparent; padding-bottom:3px;
+    transition:border-color .2s ease;
+  }
+  .contacts a:hover,.contacts a:focus{border-color:var(--flag);}
+  .colophon{
+    font-family:"Spline Sans Mono",monospace; font-size:.7rem;
+    color:var(--ink-faint); line-height:1.7; margin-top:clamp(40px,6vh,70px);
+    letter-spacing:.04em;
+  }
+
+  /* ---- hand-drawn marks ---- */
+  .mark{position:absolute;pointer-events:none;overflow:visible;}
+  .mark path{
+    fill:none; stroke:var(--flag); stroke-width:2.4;
+    stroke-linecap:round; stroke-linejoin:round;
+    stroke-dasharray:var(--len,400); stroke-dashoffset:var(--len,400);
+  }
+  .mark.drawn path{transition:stroke-dashoffset 1s cubic-bezier(.5,0,.2,1);stroke-dashoffset:0;}
+  .ring{top:-10%;left:-6%;width:112%;height:128%;}
+  .underline{left:-2%;bottom:-22px;width:104%;height:20px;}
+  .check{left:-46px;top:-4px;width:34px;height:34px;}
+
+  /* reveal — only hidden when JS is active, so content always shows as a fallback */
+  .js .reveal{opacity:0;transform:translateY(18px);transition:opacity .8s ease,transform .8s cubic-bezier(.4,0,.2,1);}
+  .js .reveal.in{opacity:1;transform:none;}
+
+  :focus-visible{outline:2.5px solid var(--flag);outline-offset:3px;}
+
+  /* ============ RESPONSIVE ============ */
+  @media(max-width:820px){
+    :root{--rail:1fr;}
+    .grid,.foot-grid{grid-template-columns:1fr;gap:1.5rem;}
+    .rail{order:-1;}
+    .note{max-width:none;}
+    .project{grid-template-columns:1fr;gap:1.8rem;}
+    .ledger{grid-template-columns:1fr;}
+    .check{left:-34px;}
+  }
+  @media(max-width:480px){
+    .ledger .col li{font-size:.92rem;}
+    .hero-top{flex-direction:column;align-items:flex-start;}
+  }
+
+  @media(prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto;}
+    .reveal{opacity:1;transform:none;transition:none;}
+    .mark path{stroke-dashoffset:0;transition:none;}
+    .status .dot{animation:none;}
+  }
+</style>
+</head>
+<body>
+<script>document.documentElement.classList.add('js');</script>
+
+<!-- ================= HERO ================= -->
+<header class="hero">
+  <div class="wrap">
+    <div class="hero-top">
+      <div class="filemark">Case file — Analytics &amp; Model Risk</div>
+      <div class="filemark">Chennai, IN &middot; <span>open to fintech / AI</span></div>
+    </div>
+
+    <div class="grid">
+      <div class="rail">
+        <p class="status"><span class="dot"></span>Currently<br>Bank of America<br>Fraud Model Governance</p>
+        <p class="note"><b>Filed:</b> 2026<br>Reviewing roles in applied AI, product &amp; data analytics.</p>
+      </div>
+
+      <div>
+        <h1>Reetuparna<br><em>Saha</em></h1>
+        <p class="lede">
+          I build the systems that decide what counts as normal —
+          and <span class="flagged">flag what doesn't.
+            <svg class="mark ring" viewBox="0 0 300 80" preserveAspectRatio="none" aria-hidden="true" style="--len:760">
+              <path d="M22,42 C40,14 110,8 168,10 C232,12 288,20 286,42 C284,64 210,73 142,72 C74,71 14,66 16,44 C18,28 70,20 120,18"/>
+            </svg>
+          </span>
+        </p>
+        <p class="sub">An analytics professional working in fraud model governance at Bank of America — turning high-volume transaction, claims, and alert data into audit-ready monitoring, and shipping products end-to-end on the side.</p>
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- ================= EXPERIENCE ================= -->
+<section id="work">
+  <div class="wrap">
+    <div class="grid">
+      <div class="rail">
+        <span class="eyebrow">01 — Record</span>
+        <p class="note"><b>Pattern:</b> taking manual, opaque processes and turning them into systems people can trust and audit.</p>
+      </div>
+      <div>
+        <h2 class="sec-title reveal">Where the work has been</h2>
+
+        <div class="entry reveal">
+          <div class="entry-head">
+            <h3>Bank of America</h3>
+            <span class="when">Jun 2025 — Present &middot; Chennai</span>
+          </div>
+          <p class="role">Assistant Manager — Fraud Model Governance &amp; Analytics</p>
+          <ul>
+            <li>Automated governance workflows in <b>SAS</b> and <b>PySpark</b>, producing standardized, audit-ready datasets for ongoing health monitoring across <b>30 active fraud models</b> and cutting manual reporting.</li>
+            <li>Engineered scalable pipelines integrating high-volume transaction, claims, and alert data via <b>SQL, Hive, and PySpark</b> to power downstream analytics and regulatory reporting.</li>
+            <li>Designed an automated <b>Tableau</b> model-health dashboard with monthly KPIs, trend analysis, and interactive drill-downs for multi-dimensional model risk assessment.</li>
+            <li class="flag-line"><b>Awarded the Global Silver Award within six months</b> for transforming senior-management visibility and setting a new benchmark for model performance tracking.
+              <svg class="mark check" viewBox="0 0 34 34" aria-hidden="true" style="--len:60"><path d="M5,18 C8,21 11,25 14,29 C18,20 24,9 31,3"/></svg>
+            </li>
+          </ul>
+        </div>
+
+        <div class="entry reveal">
+          <div class="entry-head">
+            <h3>Alstom</h3>
+            <span class="when">Oct 2020 — Jun 2023 &middot; Bangalore</span>
+          </div>
+          <p class="role">Project Management Engineer — Data &amp; Analytics</p>
+          <ul>
+            <li>Led change management for the <b>WAG-12</b> — India's most powerful electric locomotive — across planning, operations, supply chain, sourcing, and engineering.</li>
+            <li>Cut project timelines by <b>20%</b> and improved reliability growth by <b>15%</b> through Agile delivery; lifted project success rate <b>30%</b> with a real-time <b>Tableau</b> change-control dashboard.</li>
+            <li>Drove demand-planning accuracy up <b>25%</b> and reduced excess inventory <b>10%</b>; managed <b>75 design-to-cost change requests</b> delivering <b>€7M</b> in savings and taking the risk budget from <b>€6M to €4M</b>.</li>
+          </ul>
+        </div>
+
+        <div class="entry reveal">
+          <div class="entry-head">
+            <h3>AT&amp;T Global Network Services</h3>
+            <span class="when">May 2024 — Jun 2024 &middot; Intern</span>
+          </div>
+          <p class="role">Business Strategy &amp; Analytics Intern</p>
+          <ul>
+            <li>Developed a five-year financial model for an Industrial IoT start-up — <b>15% IRR, ₹5 Cr NPV</b> — via market sizing, competitor benchmarking, and sensitivity analysis.</li>
+            <li>Prepared a data-driven seed-round investor deck covering GTM strategy, a KPI framework, growth projections, and a fund-utilization roadmap.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= PROJECT ================= -->
+<section id="build">
+  <div class="wrap">
+    <div class="grid">
+      <div class="rail">
+        <span class="eyebrow">02 — Shipped</span>
+        <p class="note"><b>0 → 1.</b> Found the gap, built the product, and put it live myself.</p>
+      </div>
+      <div>
+        <h2 class="sec-title reveal" style="margin-bottom:2.2rem;">Things I've built</h2>
+        <div class="project reveal">
+          <div>
+            <span class="tag">Live product</span>
+            <h3>Weekendaa</h3>
+            <p class="meta">2025 &middot; Next.js 14 · TypeScript · Tailwind</p>
+            <p>A traffic-intelligent weekend planner for Chennai. It reads live traffic, weather, and your mood, then generates a personalized itinerary worth leaving the house for — built fully 0-to-1 at zero infrastructure cost.</p>
+            <p>I found the gap by analyzing 15+ travel apps, then wired in the TomTom Traffic and Open-Meteo APIs for real-time, context-aware recommendations that nothing local was doing.</p>
+            <a class="visit" href="https://weekendaa.vercel.app" target="_blank" rel="noopener">View the live site <span class="arr">&rarr;</span></a>
+          </div>
+          <div class="stamp">
+            <p class="stack">
+              ROLE&emsp;<span>Sole builder</span><br>
+              FRONT&emsp;<span>Next.js, TS</span><br>
+              DATA&emsp;<span>TomTom, Open-Meteo</span><br>
+              HOST&emsp;<span>Vercel</span><br>
+              COST&emsp;<span>$0 infra</span>
+            </p>
+          </div>
+        </div>
+
+        <div class="project reveal" style="margin-top:clamp(40px,6vh,72px);border-top:1px solid var(--rule);padding-top:clamp(34px,5vh,56px);">
+          <div>
+            <span class="tag">Market research</span>
+            <h3>EV Consumer Behaviour</h3>
+            <p class="meta">2023 &middot; IIM Kashipur &middot; Primary + secondary research</p>
+            <p>A mixed-methods study of why people do — and don't — switch to electric vehicles: primary research with 200+ EV users and analysis across 20+ industry journals.</p>
+            <p>Findings pointed to a 25% lift in projected adoption and shaped a subscription and pay-per-use model built around real user needs.</p>
+          </div>
+          <div class="stamp">
+            <p class="stack">
+              ROLE&emsp;<span>Lead researcher</span><br>
+              SAMPLE&emsp;<span>200+ EV users</span><br>
+              DESK&emsp;<span>20+ journals</span><br>
+              METHOD&emsp;<span>Qual + quant</span><br>
+              OUTCOME&emsp;<span>+25% adoption</span>
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= RECOGNITION ================= -->
+<section id="recognition">
+  <div class="wrap">
+    <div class="grid">
+      <div class="rail">
+        <span class="eyebrow">03 — Flagged</span>
+        <p class="note">Picked out of large fields — the kind of signal that's hard to fake.</p>
+      </div>
+      <div>
+        <h2 class="sec-title reveal" style="margin-bottom:1.8rem;">Recognition</h2>
+        <div class="edu reveal">
+          <div class="row">
+            <div>
+              <h3>Global Silver Award — Bank of America</h3>
+              <p class="detail">For a high-impact model-health reporting solution, within six months of joining.</p>
+            </div>
+            <span class="when">2025</span>
+          </div>
+          <div class="row">
+            <div>
+              <h3>1st Rank, National — IIM Indore Neetishastra</h3>
+              <p class="detail">Consulting case competition &middot; first of 180+ teams.</p>
+            </div>
+            <span class="when">2023</span>
+          </div>
+          <div class="row">
+            <div>
+              <h3>National Semi-finalist — Samsung EDGE 9</h3>
+              <p class="detail">Case competition &middot; among 42,000+ participants.</p>
+            </div>
+            <span class="when">2024</span>
+          </div>
+          <div class="row">
+            <div>
+              <h3>National Semi-finalist — Avalon Consulting, Sun Zu</h3>
+              <p class="detail">Case competition &middot; among 20,000+ participants.</p>
+            </div>
+            <span class="when">2024</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= TOOLKIT ================= -->
+<section id="toolkit">
+  <div class="wrap">
+    <div class="grid">
+      <div class="rail">
+        <span class="eyebrow">04 — Instruments</span>
+        <p class="note">From production pipelines to a shipped front end — the range is the point.</p>
+      </div>
+      <div>
+        <h2 class="sec-title reveal" style="margin-bottom:2rem;">The toolkit</h2>
+        <div class="ledger reveal">
+          <div class="col">
+            <h4>Programming</h4>
+            <ul>
+              <li>Python <span>core</span></li>
+              <li>SQL <span>core</span></li>
+              <li>SAS <span>governance</span></li>
+              <li>PySpark <span>big data</span></li>
+              <li>Hive · R <span>data</span></li>
+            </ul>
+          </div>
+          <div class="col">
+            <h4>BI &amp; Visualization</h4>
+            <ul>
+              <li>Tableau <span>core</span></li>
+              <li>Power BI <span>core</span></li>
+              <li>Qlik Sense <span>bi</span></li>
+              <li>Advanced Excel <span>modeling</span></li>
+              <li>Figma <span>design</span></li>
+            </ul>
+          </div>
+          <div class="col">
+            <h4>Web &amp; Data Engineering</h4>
+            <ul>
+              <li>Next.js · TypeScript <span>front</span></li>
+              <li>ETL pipelines <span>data eng</span></li>
+              <li>Big-data processing <span>scale</span></li>
+              <li>Model governance <span>risk</span></li>
+            </ul>
+          </div>
+          <div class="col">
+            <h4>Analytics &amp; Strategy</h4>
+            <ul>
+              <li>Predictive modelling <span>ml</span></li>
+              <li>Financial modelling <span>finance</span></li>
+              <li>Forecasting <span>planning</span></li>
+              <li>GTM strategy <span>product</span></li>
+              <li>Agile PM <span>delivery</span></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= EDUCATION ================= -->
+<section id="education">
+  <div class="wrap">
+    <div class="grid">
+      <div class="rail">
+        <span class="eyebrow">05 — Foundations</span>
+      </div>
+      <div>
+        <h2 class="sec-title reveal" style="margin-bottom:1.8rem;">Education</h2>
+        <div class="edu reveal">
+          <div class="row">
+            <div>
+              <h3>Indian Institute of Management, Kashipur</h3>
+              <p class="detail">MBA — Business Analytics &middot; CGPA 7.3 / 10</p>
+            </div>
+            <span class="when">Jul 2023 — Apr 2025</span>
+          </div>
+          <div class="row">
+            <div>
+              <h3>National Institute of Technology, Durgapur</h3>
+              <p class="detail">B.Tech — Electrical Engineering &middot; CGPA 8.87 / 10</p>
+            </div>
+            <span class="when">Aug 2016 — May 2020</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= FOOTER ================= -->
+<footer id="contact">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div class="rail">
+        <span class="eyebrow">06 — Open file</span>
+        <p class="note"><b>Also:</b> I write weekly on analytics, strategy &amp; product thinking.</p>
+      </div>
+      <div>
+        <h2 class="reveal">Let's talk<br>about <span class="flagged">what's next.
+          <svg class="mark underline" viewBox="0 0 300 20" preserveAspectRatio="none" aria-hidden="true" style="--len:320">
+            <path d="M4,12 C70,5 150,4 210,7 C250,9 290,8 296,6"/>
+          </svg>
+        </span></h2>
+        <p class="sub" style="margin-top:.4rem;max-width:48ch;">I'm reviewing roles in applied AI, product analytics, and data product — places where fraud/model-risk depth and the ability to actually ship both matter.</p>
+        <div class="contacts">
+          <a href="mailto:reetusaha98@gmail.com">reetusaha98@gmail.com</a>
+          <a href="https://linkedin.com/in/reetuparna-saha" target="_blank" rel="noopener">LinkedIn ↗</a>
+          <a href="https://github.com/reetu58" target="_blank" rel="noopener">GitHub ↗</a>
+          <a href="https://github.com/reetu58/articles" target="_blank" rel="noopener">Articles ↗</a>
+        </div>
+        <p class="colophon">
+          Set in Fraunces, Hanken Grotesk &amp; Spline Sans Mono.<br>
+          Hand-marked, the way an anomaly gets flagged. &middot; Reetuparna Saha, 2026.
+        </p>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script>
+  (function(){
+    var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var reveals = document.querySelectorAll('.reveal');
+    if(!('IntersectionObserver' in window) || reduce){
+      reveals.forEach(function(el){ el.classList.add('in'); });
+      document.querySelectorAll('.mark').forEach(function(m){ m.classList.add('drawn'); });
+      return;
+    }
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){
+        if(e.isIntersecting){
+          e.target.classList.add('in');
+          e.target.querySelectorAll('.mark').forEach(function(m){
+            setTimeout(function(){ m.classList.add('drawn'); }, 260);
+          });
+          io.unobserve(e.target);
+        }
+      });
+    }, {threshold:0.18, rootMargin:'0px 0px -8% 0px'});
+
+    document.querySelectorAll('.reveal').forEach(function(el){
+      if(reduce){ el.classList.add('in'); } else { io.observe(el); }
+    });
+
+    // hero marks draw on load
+    window.addEventListener('load', function(){
+      setTimeout(function(){
+        document.querySelectorAll('.hero .mark').forEach(function(m){ m.classList.add('drawn'); });
+      }, reduce ? 0 : 650);
+    });
+  })();
+</script>
+</body>
+</html>
